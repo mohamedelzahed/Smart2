@@ -1,0 +1,96 @@
+:root {
+    --wood-gradient: linear-gradient(to bottom, #8d6e63, #4e342e);
+    --gold: #ffc107;
+    --bg-dark: #050b24;
+}
+
+body {
+    margin: 0; padding: 0; background: var(--bg-dark);
+    font-family: 'Cairo', 'Tahoma', sans-serif; color: white;
+    overflow: hidden; height: 100vh;
+    display: flex; justify-content: center; align-items: center; direction: rtl;
+}
+
+.hidden { display: none !important; }
+
+/* واجهة البداية */
+.overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(5, 11, 36, 0.95);
+    display: flex; justify-content: center; align-items: center; z-index: 1000;
+}
+
+.start-card {
+    background: var(--wood-gradient); border: 8px solid #3e2723;
+    padding: 50px; border-radius: 40px; text-align: center;
+    box-shadow: 0 0 50px rgba(255, 193, 7, 0.3); width: 90%; max-width: 550px;
+}
+
+.logo-text { font-size: 4rem; color: white; margin: 0; text-shadow: 4px 4px #000; }
+.logo-text span { color: var(--gold); }
+.welcome-msg { font-size: 1.4rem; margin: 20px 0; color: #fff8e1; }
+.start-chars { display: flex; justify-content: center; gap: 30px; margin-bottom: 30px; }
+.mini-char { height: 120px; filter: drop-shadow(0 0 8px white); }
+
+.btn-start {
+    background: var(--gold); color: #3e2723; border: none; padding: 20px 60px;
+    font-size: 2.2rem; font-weight: 900; border-radius: 50px; cursor: pointer;
+    box-shadow: 0 8px 0 #c79100; transition: 0.2s;
+}
+.btn-start:hover { transform: scale(1.1); background: white; }
+
+/* تنسيق اللعبة */
+.game-wrapper {
+    width: 98%; max-width: 1400px; height: 98vh;
+    display: flex; flex-direction: column; justify-content: space-around; padding: 10px;
+}
+
+.game-header {
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(0,0,0,0.85); padding: 15px 40px;
+    border-radius: 50px; border: 3px solid var(--gold); flex-shrink: 0;
+}
+
+.game-title { font-size: 2.2rem; color: var(--gold); font-weight: 900; }
+.stat-box { font-size: 1.6rem; font-weight: bold; }
+
+.main-game-area {
+    display: flex; align-items: center; justify-content: space-between;
+    flex: 1; gap: 20px; min-height: 0;
+}
+
+.character-box { flex: 0 0 250px; display: flex; flex-direction: column; align-items: center; }
+.main-char-img { height: 40vh; max-width: 100%; object-fit: contain; animation: floating 3s ease-in-out infinite; }
+.side-right .main-char-img { animation-delay: 1.5s; }
+
+.wooden-card {
+    background: var(--wood-gradient); border: 10px solid #3e2723;
+    padding: 40px 60px; border-radius: 30px; flex: 1; max-width: 650px;
+    box-shadow: 0 15px 0 #2a1b18;
+}
+
+.math-q { font-size: 3.5rem; font-weight: 900; direction: ltr; text-align: center; }
+.dots { color: var(--gold); border-bottom: 5px dashed var(--gold); padding: 0 10px; }
+
+.options-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 15px; flex-shrink: 0;
+}
+
+.option-btn {
+    background: #fff8e1; border: 5px solid #5d4037;
+    border-radius: 20px; padding: 22px;
+    font-size: 2rem; font-weight: 900; color: #3e2723; cursor: pointer;
+}
+
+.nav-btn { padding: 12px 40px; border-radius: 25px; border: none; font-size: 1.3rem; font-weight: bold; cursor: pointer; }
+.next { background: var(--gold); }
+.end { background: #e53935; color: white; }
+.reset { background: #757575; color: white; }
+
+@keyframes floating {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+.stars { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; opacity: 0.4; background: url('https://www.transparenttextures.com/patterns/stardust.png'); }
